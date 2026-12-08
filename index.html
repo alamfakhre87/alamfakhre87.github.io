@@ -83,6 +83,12 @@ section{padding:5.5rem 0;position:relative;z-index:1}
 .pt{font-family:'Orbitron',monospace;font-size:.9rem;color:#fff;margin-bottom:.65rem}
 .pd{font-size:.88rem;color:var(--td);line-height:1.7;margin-bottom:1.1rem;font-weight:300}
 .ps{display:flex;flex-wrap:wrap;gap:.38rem}
+.pc.feat{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr;gap:1.8rem;align-items:center}
+.pimgs{display:flex;gap:.8rem;justify-content:center}
+.pimgs img{width:46%;max-width:210px;border:1px solid var(--b);border-radius:14px;display:block}
+.pnew{font-family:'Share Tech Mono',monospace;font-size:.6rem;color:#39ff14;border:1px solid rgba(57,255,20,.4);padding:.1rem .4rem;margin-left:.5rem;letter-spacing:1px}
+.pd ul{margin:.6rem 0 0 1.1rem}.pd li{margin-bottom:.2rem}
+@media(max-width:760px){.pc.feat{grid-template-columns:1fr}}
 .ptech{font-family:'Share Tech Mono',monospace;font-size:.62rem;color:var(--p);border:1px solid rgba(191,0,255,.3);padding:.18rem .45rem;letter-spacing:1px}
 .cg{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
 .ct{font-size:.97rem;color:var(--td);line-height:1.8;font-weight:300;margin-bottom:1.8rem}
@@ -234,26 +240,47 @@ footer{text-align:center;padding:2rem;border-top:1px solid var(--b);font-family:
   <div class="sl">// 05 Work</div>
   <h2 class="st">Projects</h2>
   <div class="pg">
+    <div class="pc feat">
+      <div>
+        <div class="pn">// P-01 <span class="pnew">NEW · 2026</span></div>
+        <div class="pt">A.L.A.M: AI Personal Assistant</div>
+        <div class="pd">A Jarvis-style assistant that runs my work from my phone. A React PWA talks to a small Python agent on my laptop, with Claude as the brain that actually carries out tasks.
+          <ul>
+            <li>Live alerts when on-demand interpreting calls start, end or are waiting</li>
+            <li>Plain English or Urdu chat: "show me tomorrow's bookings" pulls them from the portal</li>
+            <li>Reads and replies across 4 Outlook inboxes, with signatures added automatically</li>
+            <li>Remote laptop screen with pinch zoom, tap and type</li>
+            <li>Voice owl with offline text-to-speech (Kokoro)</li>
+            <li>Human-in-the-loop: nothing is sent or changed without my "yes"</li>
+          </ul>
+        </div>
+        <div class="ps"><span class="ptech">React</span><span class="ptech">PWA</span><span class="ptech">Supabase Realtime</span><span class="ptech">Python</span><span class="ptech">Claude AI</span><span class="ptech">Chrome Extension</span><span class="ptech">Web Push</span><span class="ptech">Vercel</span></div>
+      </div>
+      <div class="pimgs">
+        <img src="img/alam-assistant.jpg" alt="A.L.A.M home screen with the voice owl and live feed (demo data)" loading="lazy">
+        <img src="img/alam-lingua.jpg" alt="Live on-demand bookings screen (demo data)" loading="lazy">
+      </div>
+    </div>
     <div class="pc">
-      <div class="pn">// P-01</div>
+      <div class="pn">// P-02</div>
       <div class="pt">Smart Bin System IoT & App</div>
       <div class="pd">Full IoT solution with physical hardware and mobile app. Sensors automatically detect waste type (metal, organic, wet) and sort accordingly. App shows real-time bin fill levels and bin locations on a live map reducing manual monitoring entirely.</div>
       <div class="ps"><span class="ptech">IoT / Hardware</span><span class="ptech">Sensors</span><span class="ptech">Flutter</span><span class="ptech">Firebase</span><span class="ptech">Google Maps API</span><span class="ptech">Arduino</span></div>
     </div>
     <div class="pc">
-      <div class="pn">// P-02</div>
+      <div class="pn">// P-03</div>
       <div class="pt">Lingua GM Web Platform</div>
       <div class="pd">End-to-end ownership of admin dashboard and public website APIs, third-party integrations, CI/CD deployments, and release stability across all environments.</div>
       <div class="ps"><span class="ptech">Node.js</span><span class="ptech">React</span><span class="ptech">Docker</span><span class="ptech">GitHub Actions</span></div>
     </div>
     <div class="pc">
-      <div class="pn">// P-03</div>
+      <div class="pn">// P-04</div>
       <div class="pt">Mobile App QA & Release System</div>
       <div class="pd">Structured testing framework for Android/iOS apps booking flows, invoice validation, UDID provisioning, Firebase DebugView event tracking and regression testing.</div>
       <div class="ps"><span class="ptech">Firebase</span><span class="ptech">Postman</span><span class="ptech">Android</span><span class="ptech">iOS</span></div>
     </div>
     <div class="pc">
-      <div class="pn">// P-04</div>
+      <div class="pn">// P-05</div>
       <div class="pt">Ad Monetization Analytics Pipeline</div>
       <div class="pd">Data pipeline at Maida.Co tracking ad performance, Firebase funnel events, and conversion metrics to drive revenue optimization and strategic decisions.</div>
       <div class="ps"><span class="ptech">Firebase</span><span class="ptech">Google Ads</span><span class="ptech">Python</span><span class="ptech">API Integration</span></div>

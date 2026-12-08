@@ -55,6 +55,7 @@ section{margin-bottom:72px;scroll-margin-top:24px}
 .shots{flex:none;display:flex;gap:12px}
 .shots img{width:160px;border-radius:16px;border:1px solid var(--line);display:block}
 .shots img+img{margin-top:32px}
+.shots.three img{width:120px}.shots.three img+img{margin-top:0}.shots.three img:nth-child(2){margin-top:28px}
 .video{margin-top:16px;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;gap:24px;align-items:center;background:var(--soft)}
 .video video{width:200px;border-radius:14px;background:#000;flex:none}
 .video h3{margin:0 0 6px;font-size:20px}.video p{margin:0;color:var(--body);font-size:15px}
@@ -81,7 +82,7 @@ footer{color:var(--mute);font-size:13px;padding-top:8px}
   .hero h1{font-size:36px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .feat,.video{flex-direction:column;align-items:stretch;padding:22px}
-  .shots{justify-content:center}.shots img{width:46%;max-width:180px}
+  .shots{justify-content:center}.shots img{width:46%;max-width:180px}.shots.three img{width:31%}
   .video video{width:100%;max-width:240px;margin:0 auto}
   .row{flex-direction:column;gap:4px}.when{width:auto}
 }
@@ -152,6 +153,26 @@ footer{color:var(--mute);font-size:13px;padding-top:8px}
     <div class="video" id="video">
       <video src="media/alam-demo.mp4" poster="img/alam-assistant.jpg" controls playsinline preload="none"></video>
       <div><h3>Watch the 1-minute demo</h3><p>Voice owl, live bookings, email, remote laptop screen. Sound on to hear the owl. Demo data only, no real clients shown.</p></div>
+    </div>
+    <div class="feat" style="margin-top:16px">
+      <div class="feat-txt">
+        <div class="kicker" style="margin-bottom:6px">Side project · in daily use</div>
+        <h2>Ghar Safai: family chores app</h2>
+        <p>A weekly house-chores app my family of 6 uses every day. Chores rotate fairly each week, everyone gets an evening reminder, proof is a photo, and anything not approved by Sunday midnight becomes a small fine. No arguments about whose turn it is.</p>
+        <ul>
+          <li>Fair auto-rotation: tasks spread evenly, nobody gets the same chore two weeks running</li>
+          <li>Photo proof; the admin approves or sends it back with a note</li>
+          <li>Instant push notifications and daily reminders on iPhone (installable PWA)</li>
+          <li>Automatic fines, a family leaderboard and a fixed council bin-day schedule</li>
+          <li>Tasks can be split between people</li>
+        </ul>
+        <div class="tags"><span class="chip">React PWA</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">Edge Functions</span><span class="chip">Web Push</span><span class="chip">pg_cron</span></div>
+      </div>
+      <div class="shots three">
+        <img src="img/ghar-safai-me.jpg" alt="Ghar Safai home: this week's chores and countdown (demo names)" loading="lazy">
+        <img src="img/ghar-safai-family.jpg" alt="Family leaderboard and progress (demo names)" loading="lazy">
+        <img src="img/ghar-safai-fines.jpg" alt="Fines page (demo names)" loading="lazy">
+      </div>
     </div>
     <div class="grid3">
       <div class="card"><h3>Lingua GM web platform</h3><p>End-to-end ownership of admin dashboard and website APIs, third-party integrations, CI/CD and release stability.</p><div class="tags"><span class="chip">Node.js</span><span class="chip">React</span><span class="chip">Docker</span></div></div>

@@ -224,6 +224,62 @@ footer{color:var(--mute);font-size:13px;padding-top:8px}
     </div>
   </section>
   <footer>© 2026 Fakhr E Alam</footer>
+<button id="bot" type="button" aria-label="Say hi to Bit, the site robot">
+  <span id="bot-say" aria-live="polite"></span>
+  <svg viewBox="0 0 120 130" width="96" height="104" aria-hidden="true">
+    <line x1="60" y1="8" x2="60" y2="24" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+    <circle id="bot-led" cx="60" cy="8" r="7" fill="#10b981"/>
+    <rect x="14" y="24" width="92" height="74" rx="26" fill="#1d4ed8"/>
+    <rect x="24" y="36" width="72" height="50" rx="18" fill="#0f172a"/>
+    <g id="bot-eyes">
+      <g id="eyeL"><ellipse cx="45" cy="60" rx="10" ry="12" fill="#e0f2fe"/><circle class="pupil" cx="45" cy="60" r="5" fill="#0f172a"/></g>
+      <g id="eyeR"><ellipse cx="75" cy="60" rx="10" ry="12" fill="#e0f2fe"/><circle class="pupil" cx="75" cy="60" r="5" fill="#0f172a"/></g>
+    </g>
+    <g id="bot-happy" opacity="0"><path d="M36 62 q9 -12 18 0" stroke="#e0f2fe" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M66 62 q9 -12 18 0" stroke="#e0f2fe" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+    <ellipse cx="30" cy="80" rx="6" ry="3.5" fill="#f472b6" opacity=".55"/><ellipse cx="90" cy="80" rx="6" ry="3.5" fill="#f472b6" opacity=".55"/>
+    <rect x="40" y="100" width="40" height="22" rx="8" fill="#334155"/>
+    <rect x="47" y="106" width="26" height="4" rx="2" fill="#94a3b8"/>
+  </svg>
+</button>
+<style>
+#bot{position:fixed;right:22px;bottom:18px;z-index:50;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bot svg{display:block;filter:drop-shadow(0 8px 14px rgba(15,23,42,.18));transition:transform .2s}
+#bot:hover svg{transform:translateY(-3px)}
+#bot:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:16px}
+#bot.jump svg{animation:botjump .6s ease}
+@keyframes botjump{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-22px) rotate(-8deg)}60%{transform:translateY(0) rotate(6deg)}80%{transform:translateY(-6px) rotate(0)}100%{transform:none}}
+#bot-say{position:absolute;right:84px;bottom:76px;background:var(--ink);color:#fff;font:600 14px/1.35 Inter,sans-serif;padding:10px 14px;border-radius:14px 14px 4px 14px;white-space:nowrap;opacity:0;transform:translateY(6px) scale(.96);transition:all .2s;pointer-events:none}
+#bot-say.on{opacity:1;transform:none}
+.pupil,#bot-eyes{transition:transform .08s linear}
+#bot-eyes.blink{transform:scaleY(.1);transform-origin:60px 60px;transition:transform .08s}
+@media(max-width:1000px){#bot svg{width:72px;height:78px}#bot-say{right:64px;bottom:58px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#bot.jump svg{animation:none}}
+</style>
+<script>
+(function(){
+  var bot=document.getElementById('bot'), say=document.getElementById('bot-say'), eyes=document.getElementById('bot-eyes'),
+      happy=document.getElementById('bot-happy'), led=document.getElementById('bot-led'), pupils=bot.querySelectorAll('.pupil');
+  var lines=["Hi! I'm Bit 👋","Psst… he's open to new roles","Try the A.L.A.M demo above ↑","Beep boop. Hire him? 🤖","That tickles!","CV's in the sidebar 📄"], n=0, t;
+  function look(x,y){
+    pupils.forEach(function(p){
+      var r=p.ownerSVGElement.getBoundingClientRect(), cx=r.left+r.width*(+p.getAttribute('cx')/120), cy=r.top+r.height*(+p.getAttribute('cy')/130);
+      var dx=x-cx, dy=y-cy, d=Math.hypot(dx,dy)||1, m=Math.min(5,d/25);
+      p.style.transform='translate('+(dx/d*m)+'px,'+(dy/d*m)+'px)';
+    });
+  }
+  addEventListener('pointermove',function(e){look(e.clientX,e.clientY)},{passive:true});
+  addEventListener('touchstart',function(e){var p=e.touches[0];look(p.clientX,p.clientY)},{passive:true});
+  function blink(){eyes.classList.add('blink');setTimeout(function(){eyes.classList.remove('blink')},140);setTimeout(blink,2500+Math.random()*3500)}
+  setTimeout(blink,2000);
+  bot.addEventListener('click',function(){
+    say.textContent=lines[n++%lines.length]; say.classList.add('on');
+    bot.classList.remove('jump'); void bot.offsetWidth; bot.classList.add('jump');
+    eyes.style.opacity=0; happy.style.opacity=1; led.setAttribute('fill','#f59e0b');
+    clearTimeout(t); t=setTimeout(function(){say.classList.remove('on');eyes.style.opacity=1;happy.style.opacity=0;led.setAttribute('fill','#10b981')},2600);
+  });
+  setTimeout(function(){if(!say.classList.contains('on')){say.textContent="Hi! Tap me 👋";say.classList.add('on');setTimeout(function(){say.classList.remove('on')},3000)}},2500);
+})();
+</script>
 </main>
 </div>
 </body>

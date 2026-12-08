@@ -302,23 +302,37 @@ footer{color:var(--mute);font-size:13px;padding-top:8px}
   });
 
   /* contact nudge: once per visit, never after someone has already reached out */
-  var card=document.getElementById('nudge'), ss=window.sessionStorage, done=function(){try{return ss.getItem('fa-nudge')}catch(e){return 1}};
-  function mark(){try{ss.setItem('fa-nudge','1')}catch(e){}}
+  /* contact nudges: each kind at most once per visit; all stop once someone has reached out */
+  var card=document.getElementById('nudge'), ss=window.sessionStorage;
+  function get(k){try{return ss.getItem(k)}catch(e){return null}} function put(k){try{ss.setItem(k,'1')}catch(e){}}
+  function contacted(){return get('fa-contacted')}
   var copy={time:["Enjoying the tour? 👋","Fakhr is open to new roles. One quick email is all it takes."],
             leave:["Wait, don't go yet! 🥺","Before you leave: drop Fakhr a line or grab his CV. It takes 10 seconds."],
+            back:["You came back! 🎉","Bit knew you would. Since you're here, say hi to Fakhr?"],
             tap:["You and Bit are friends now 🤝","Friends of Bit say hi to Fakhr. Just saying."]};
-  window.nudge=function(kind){ if(done()) return; mark(); var c=copy[kind]||copy.time;
+  var openNow=false;
+  window.nudge=function(kind){ if(contacted()||get('fa-n-'+kind)||openNow) return; put('fa-n-'+kind); openNow=true; var c=copy[kind]||copy.time;
     document.getElementById('nudge-h').textContent=c[0]; document.getElementById('nudge-p').textContent=c[1];
     card.hidden=false; requestAnimationFrame(function(){card.classList.add('on')});
+    say.textContent=kind==='leave'?"Nooo, don't leave me 😢":kind==='back'?"Yay, you're back! 💙":"Hey, look up here ☝️"; say.classList.add('on'); setTimeout(function(){say.classList.remove('on')},3000);
     bot.classList.remove('jump'); void bot.offsetWidth; bot.classList.add('jump'); };
-  function close(){card.classList.remove('on'); setTimeout(function(){card.hidden=true},250)}
+  function close(){openNow=false; card.classList.remove('on'); setTimeout(function(){card.hidden=true},250)}
   document.getElementById('nudge-x').addEventListener('click',close);
   document.getElementById('nudge-later').addEventListener('click',close);
-  document.querySelectorAll('a[href^="mailto:"],a[href*="CV.pdf"],a[href*="linkedin.com"]').forEach(function(a){a.addEventListener('click',mark)});
+  document.querySelectorAll('a[href^="mailto:"],a[href*="CV.pdf"],a[href*="linkedin.com"]').forEach(function(a){a.addEventListener('click',function(){put('fa-contacted');close()})});
   setTimeout(function(){nudge('time')},30000);
-  document.addEventListener('mouseout',function(e){ if(!e.relatedTarget && e.clientY<=0) nudge('leave'); });
+  /* moving the mouse up to the tab bar / close button */
+  document.addEventListener('mouseout',function(e){ if(!e.relatedTarget && e.clientY<=5) nudge('leave'); });
   var t0=Date.now(); addEventListener('scroll',function(){ var h=document.documentElement; if(Date.now()-t0>15000 && h.scrollTop+innerHeight>h.scrollHeight-80) nudge('leave'); },{passive:true});
-  var title=document.title; document.addEventListener('visibilitychange',function(){ document.title=document.hidden?'👀 Come back! Bit misses you':title; });
+  /* switching tabs: new tab title while away, a welcome-back card on return */
+  var title=document.title, away=0;
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ away=Date.now(); document.title='👀 Come back! Bit misses you'; }
+    else { document.title=title; if(Date.now()-away>1500) setTimeout(function(){openNow=false; card.classList.remove('on'); card.hidden=true; nudge('back')},400); }
+  });
+  /* closing the tab: browsers only allow their own generic "Leave site?" box, once per visit */
+  var touched=false; ['pointerdown','keydown','scroll'].forEach(function(ev){addEventListener(ev,function(){touched=true},{once:true,passive:true})});
+  addEventListener('beforeunload',function(e){ if(contacted()||get('fa-bye')||!touched) return; put('fa-bye'); e.preventDefault(); e.returnValue=''; return ''; });
   setTimeout(function(){if(!say.classList.contains('on')){say.textContent="Hi! Tap me 👋";say.classList.add('on');setTimeout(function(){say.classList.remove('on')},3000)}},2500);
 })();
 </script>

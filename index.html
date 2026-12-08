@@ -4,324 +4,205 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fakhr E Alam IT Head & Full-Stack Engineer</title>
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<meta name="description" content="Fakhr E Alam: Head of IT and full-stack engineer at Lingua GM, Manchester. Backend APIs, CI/CD, mobile releases and AI automation.">
+<meta property="og:title" content="Fakhr E Alam: Head of IT & Full-Stack Engineer">
+<meta property="og:description" content="Backend APIs, CI/CD, iOS and Android releases, and AI tools that do real work.">
+<meta property="og:image" content="https://alamfakhre87.github.io/img/alam-assistant.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{--c:#00f5ff;--g:#39ff14;--p:#bf00ff;--bg:#020c12;--bg2:#051520;--td:#4a7a8a;--b:#0d3344;--tx:#c8e8f0}
+:root{--ink:#0f172a;--body:#475569;--mute:#64748b;--line:#e2e8f0;--soft:#f8fafc;--blue:#1d4ed8;--blue-d:#1e3a8a;--chip:#eff6ff;--chip-t:#1e40af}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;cursor:crosshair}
-body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,245,255,.015) 2px,rgba(0,245,255,.015) 4px);pointer-events:none;z-index:9999}
-.gbg{position:fixed;inset:0;background-image:linear-gradient(rgba(0,245,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;background:rgba(2,12,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--b)}
-.logo{font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;color:var(--c);letter-spacing:3px;text-shadow:0 0 20px var(--c)}
-.nlinks{display:flex;gap:2rem}
-.nlinks a{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--td);text-decoration:none;letter-spacing:2px;text-transform:uppercase;transition:color .2s}
-.nlinks a:hover{color:var(--c)}
-.wrap{max-width:1050px;margin:0 auto;padding:0 2.5rem}
-.hero{min-height:100vh;display:flex;align-items:center;padding:6rem 2.5rem 4rem;max-width:1050px;margin:0 auto;position:relative;z-index:1}
-.htag{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:var(--c);letter-spacing:4px;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
-.htag::before{content:'';width:40px;height:1px;background:var(--c)}
-.hname{font-family:'Orbitron',monospace;font-size:clamp(2.5rem,6vw,5rem);font-weight:900;line-height:1;color:#fff;text-shadow:0 0 40px rgba(0,245,255,.3);margin-bottom:.5rem}
-.hname span{color:var(--c)}
-.hsub{font-family:'Orbitron',monospace;font-size:clamp(.85rem,1.8vw,1.2rem);color:var(--td);letter-spacing:3px;margin-bottom:2rem}
-.typ{font-family:'Share Tech Mono',monospace;font-size:1rem;color:var(--g);min-height:1.5rem;margin-bottom:2.5rem}
-.typ::after{content:'|';animation:bl 1s step-end infinite}
-@keyframes bl{0%,100%{opacity:1}50%{opacity:0}}
-.hdesc{font-size:1.05rem;color:var(--td);max-width:560px;line-height:1.8;margin-bottom:3rem;font-weight:300}
-.brow{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
-.btn{font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:2px;padding:.8rem 2rem;cursor:pointer;text-decoration:none;transition:all .2s;text-transform:uppercase;display:inline-block}
-.bp{background:var(--c);color:var(--bg);clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
-.bp:hover{background:#fff}
-.bo{background:transparent;color:var(--c);border:1px solid var(--c)}
-.bo:hover{background:rgba(0,245,255,.08)}
-.sbar{display:flex;gap:2rem;flex-wrap:wrap}
-.si{display:flex;align-items:center;gap:.5rem;font-family:'Share Tech Mono',monospace;font-size:.68rem;color:var(--td);letter-spacing:1px}
-.sd{width:6px;height:6px;border-radius:50%;background:var(--g);animation:pu 2s ease-in-out infinite}
-.sd.am{background:#f5a623}
-@keyframes pu{0%,100%{opacity:1}50%{opacity:.3}}
-section{padding:5.5rem 0;position:relative;z-index:1}
-.sl{font-family:'Share Tech Mono',monospace;font-size:.68rem;color:var(--c);letter-spacing:5px;text-transform:uppercase;margin-bottom:.4rem}
-.st{font-family:'Orbitron',monospace;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:700;color:#fff;margin-bottom:2.5rem;padding-bottom:.9rem;border-bottom:1px solid var(--b);position:relative}
-.st::after{content:'';position:absolute;bottom:-1px;left:0;width:75px;height:1px;background:var(--c)}
-.ag{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
-.at{font-size:.97rem;line-height:1.9;color:var(--td);font-weight:300}
-.at p+p{margin-top:1rem}
-.il{list-style:none}
-.il li{display:flex;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--b);font-family:'Share Tech Mono',monospace;font-size:.77rem}
-.il li:last-child{border-bottom:none}
-.ik{color:var(--td);min-width:95px}
-.iv{color:var(--c)}
-.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.3rem}
-.sc{background:var(--bg2);border:1px solid var(--b);padding:1.4rem;position:relative;overflow:hidden;transition:border-color .2s}
-.sc:hover{border-color:var(--c)}
-.sc::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--c)}
-.scat{font-family:'Orbitron',monospace;font-size:.7rem;color:var(--c);letter-spacing:2px;margin-bottom:.9rem;text-transform:uppercase}
-.stags{display:flex;flex-wrap:wrap;gap:.45rem}
-.stag{font-family:'Share Tech Mono',monospace;font-size:.68rem;color:var(--td);border:1px solid var(--b);padding:.22rem .55rem;letter-spacing:1px;transition:all .2s}
-.stag:hover{color:var(--c);border-color:var(--c)}
-.ei{display:grid;grid-template-columns:145px 1fr;gap:2rem;margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid var(--b)}
-.ei:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
-.ep{font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--td);letter-spacing:1px;padding-top:.25rem;line-height:1.7}
-.er{font-family:'Orbitron',monospace;font-size:.92rem;color:#fff;margin-bottom:.25rem}
-.ec{font-family:'Share Tech Mono',monospace;font-size:.77rem;color:var(--c);margin-bottom:.85rem;letter-spacing:1px}
-.ed{font-size:.92rem;color:var(--td);line-height:1.8;font-weight:300}
-.etags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.85rem}
-.etag{font-family:'Share Tech Mono',monospace;font-size:.62rem;color:var(--g);border:1px solid rgba(57,255,20,.3);padding:.18rem .45rem;letter-spacing:1px}
-.edug{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.3rem}
-.educ{background:var(--bg2);border:1px solid var(--b);padding:1.6rem;position:relative;transition:border-color .2s}
-.educ:hover{border-color:var(--c)}
-.educ::after{content:'';position:absolute;top:0;right:0;width:28px;height:28px;border-top:1px solid var(--c);border-right:1px solid var(--c)}
-.edd{font-family:'Orbitron',monospace;font-size:.82rem;color:#fff;margin-bottom:.3rem}
-.euni{font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--c);margin-bottom:.4rem;letter-spacing:1px}
-.edp{font-family:'Share Tech Mono',monospace;font-size:.68rem;color:var(--td);margin-bottom:.65rem}
-.edn{font-size:.87rem;color:var(--td);line-height:1.7;font-weight:300}
-.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.3rem}
-.pc{background:var(--bg2);border:1px solid var(--b);padding:1.7rem;transition:all .2s;position:relative;overflow:hidden}
-.pc:hover{border-color:var(--c);transform:translateY(-3px)}
-.pc::after{content:'';position:absolute;top:0;right:0;width:28px;height:28px;border-top:1px solid var(--c);border-right:1px solid var(--c)}
-.pn{font-family:'Orbitron',monospace;font-size:.68rem;color:var(--td);letter-spacing:2px;margin-bottom:.65rem}
-.pt{font-family:'Orbitron',monospace;font-size:.9rem;color:#fff;margin-bottom:.65rem}
-.pd{font-size:.88rem;color:var(--td);line-height:1.7;margin-bottom:1.1rem;font-weight:300}
-.ps{display:flex;flex-wrap:wrap;gap:.38rem}
-.pc.feat{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr;gap:1.8rem;align-items:center}
-.pimgs{display:flex;gap:.8rem;justify-content:center}
-.pimgs img{width:46%;max-width:210px;border:1px solid var(--b);border-radius:14px;display:block}
-.pnew{font-family:'Share Tech Mono',monospace;font-size:.6rem;color:#39ff14;border:1px solid rgba(57,255,20,.4);padding:.1rem .4rem;margin-left:.5rem;letter-spacing:1px}
-.pd ul{margin:.6rem 0 0 1.1rem}.pd li{margin-bottom:.2rem}
-@media(max-width:760px){.pc.feat{grid-template-columns:1fr}}
-.ptech{font-family:'Share Tech Mono',monospace;font-size:.62rem;color:var(--p);border:1px solid rgba(191,0,255,.3);padding:.18rem .45rem;letter-spacing:1px}
-.cg{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
-.ct{font-size:.97rem;color:var(--td);line-height:1.8;font-weight:300;margin-bottom:1.8rem}
-.cls{display:flex;flex-direction:column;gap:.9rem}
-.cl{display:flex;align-items:center;gap:.9rem;font-family:'Share Tech Mono',monospace;font-size:.77rem;color:var(--td);text-decoration:none;letter-spacing:1px;padding:.7rem 1rem;border:1px solid var(--b);transition:all .2s}
-.cl:hover{color:var(--c);border-color:var(--c);background:rgba(0,245,255,.04)}
-.ci{color:var(--c)}
-.term{background:var(--bg);border:1px solid var(--b);padding:1.4rem;font-family:'Share Tech Mono',monospace;font-size:.78rem}
-.tbar{display:flex;gap:6px;margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid var(--b)}
-.tdot{width:10px;height:10px;border-radius:50%}
-.tr{background:#ff5f57}.ty{background:#febc2e}.tg{background:#28c840}
-.tl{color:var(--td);line-height:2.1}
-.pr{color:var(--c)}.cm{color:var(--g)}.ou{color:var(--tx)}
-footer{text-align:center;padding:2rem;border-top:1px solid var(--b);font-family:'Share Tech Mono',monospace;font-size:.68rem;color:var(--td);letter-spacing:2px;position:relative;z-index:1}
-@media(max-width:700px){nav{padding:1rem 1.5rem}.nlinks{display:none}.hero{padding:5rem 1.5rem 3rem}.wrap{padding:0 1.5rem}.ag,.cg,.ei{grid-template-columns:1fr;gap:1.5rem}}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{color:var(--blue)}a:hover{color:var(--blue-d)}
+h1,h2,h3,.disp{font-family:'Space Grotesk',sans-serif}
+.layout{display:flex;min-height:100vh}
+aside{width:340px;flex:none;background:var(--soft);border-right:1px solid var(--line);padding:48px 32px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:26px}
+.avatar{width:84px;height:84px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700}
+.name{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;line-height:1.1;margin-bottom:6px}
+.role{color:var(--body);font-size:15px;line-height:1.5}
+.open{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#ecfdf5;color:#047857;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:#10b981}
+.side-nav{display:flex;flex-direction:column;gap:2px}
+.side-nav a{color:#334155;text-decoration:none;padding:9px 12px;border-radius:8px;font-size:15px}
+.side-nav a:hover,.side-nav a.on{background:#e0e7ff;color:var(--ink);font-weight:600}
+.btns{display:flex;flex-direction:column;gap:10px}
+.btn{display:block;text-decoration:none;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:600}
+.btn.primary{background:var(--blue);color:#fff;text-align:center}.btn.primary:hover{background:var(--blue-d);color:#fff}
+.btn.ghost{border:1px solid #cbd5e1;background:#fff;color:var(--ink);font-weight:500}.btn.ghost:hover{border-color:var(--blue)}
+.label{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{background:#fff;border:1px solid var(--line);color:#334155;font-size:13px;padding:4px 10px;border-radius:6px}
+.chip{background:var(--chip);color:var(--chip-t);font-size:13px;font-weight:500;padding:4px 10px;border-radius:6px}
+.where{font-size:14px;color:var(--mute);line-height:1.7}
+main{flex:1;min-width:0;padding:64px 64px 40px;max-width:1000px}
+section{margin-bottom:72px;scroll-margin-top:24px}
+.kicker{color:var(--blue);font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-size:50px;line-height:1.08;margin:0 0 18px;letter-spacing:-1px}
+.lead{font-size:18px;color:var(--body);margin:0 0 30px;max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:26px;line-height:1.2}
+.stat span{color:var(--body);font-size:14px}
+.about p{color:var(--body);font-size:17px;margin:0 0 14px}
+.feat{display:flex;gap:32px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:32px}
+.feat-txt{flex:1;min-width:0}
+.feat h2{font-size:30px;margin:0 0 10px;line-height:1.2}
+.feat p{color:var(--body);margin:0 0 14px}
+.feat ul{margin:0 0 18px;padding-left:20px;color:#334155;font-size:15px}
+.feat li{margin-bottom:4px}
+.shots{flex:none;display:flex;gap:12px}
+.shots img{width:160px;border-radius:16px;border:1px solid var(--line);display:block}
+.shots img+img{margin-top:32px}
+.video{margin-top:16px;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;gap:24px;align-items:center;background:var(--soft)}
+.video video{width:200px;border-radius:14px;background:#000;flex:none}
+.video h3{margin:0 0 6px;font-size:20px}.video p{margin:0;color:var(--body);font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:18px;margin:0 0 8px}.card p{color:var(--body);font-size:15px;margin:0 0 12px}
+.row{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.when{width:120px;flex:none;color:var(--mute);font-size:14px}
+.row h3{font-family:Inter,sans-serif;font-size:18px;margin:0}
+.org{color:var(--body);margin-bottom:6px}
+.row p{color:var(--body);font-size:15px;margin:0 0 10px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.contact{background:var(--ink);color:#fff;border-radius:20px;padding:40px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.contact h2{margin:0 0 6px;font-size:30px}.contact p{margin:0;color:#cbd5e1}
+.contact .btn.primary{background:#fff;color:var(--ink)}.contact .btn.primary:hover{background:#e0e7ff}
+footer{color:var(--mute);font-size:13px;padding-top:8px}
+@media(max-width:1000px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:32px 20px}
+  .side-nav{flex-direction:row;flex-wrap:wrap}
+  .btns{flex-direction:row;flex-wrap:wrap}.btns .btn{flex:1 1 160px;text-align:center}
+  main{padding:40px 20px}
+  .hero h1{font-size:36px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feat,.video{flex-direction:column;align-items:stretch;padding:22px}
+  .shots{justify-content:center}.shots img{width:46%;max-width:180px}
+  .video video{width:100%;max-width:240px;margin:0 auto}
+  .row{flex-direction:column;gap:4px}.when{width:auto}
+}
 </style>
 </head>
 <body>
-<div class="gbg"></div>
-<nav>
-  <div class="logo">F.E.A</div>
-  <div class="nlinks">
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#exp">Experience</a>
-    <a href="#edu">Education</a>
-    <a href="#proj">Projects</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
-<div class="hero">
+<div class="layout">
+<aside>
+  <div class="avatar" aria-hidden="true">FA</div>
   <div>
-    <div class="htag">Head of IT · Full-Stack Engineer · MSc CS</div>
-    <h1 class="hname">FAKHR E<br><span>ALAM</span></h1>
-    <div class="hsub">Build. Architect. Lead. Ship.</div>
-    <div class="typ" id="typ"></div>
-    <p class="hdesc">Engineering scalable platforms and leading IT operations at Lingua GM, Manchester hands-on across backend APIs, CI/CD pipelines, mobile apps, QA, and data infrastructure. MSc Computer Science @ Ulster University.</p>
-    <div class="brow">
-      <a href="#exp" class="btn bp">View Experience</a>
-      <a href="#contact" class="btn bo">Get In Touch</a>
-    </div>
-    <div class="sbar">
-      <div class="si"><span class="sd"></span> Head of IT @ Lingua GM · Manchester</div>
-      <div class="si"><span class="sd am"></span> MSc CS Ulster University</div>
-      <div class="si"><span class="sd"></span> Open to Collaboration</div>
-    </div>
+    <div class="name">Fakhr E Alam</div>
+    <div class="role">Head of IT and full-stack engineer at Lingua GM</div>
+    <div class="open"><span class="dot"></span>Open to new roles</div>
   </div>
-</div>
-<section id="about"><div class="wrap">
-  <div class="sl">// 01 Profile</div>
-  <h2 class="st">About Me</h2>
-  <div class="ag">
-    <div class="at">
-      <p>Software engineer and IT leader currently serving as Head of IT at Lingua GM, Manchester. My work spans the full delivery lifecycle backend engineering, API development, CI/CD pipelines, QA, mobile testing (Android/iOS), Firebase analytics, and release management.</p>
-      <p>Background in data analysis at Maida.Co (ad monetization, Firebase funnels), business analysis at Zong CMPak, and 5+ years of active freelancing on Fiverr. I bring both technical depth and business understanding to every environment I work in.</p>
-      <p>Pursuing MSc Computer Science at Ulster University applying academic knowledge directly in a live engineering role. Driven by one goal: systems that stay stable after every release.</p>
-    </div>
-    <ul class="il">
-      <li><span class="ik">Name</span><span class="iv">Fakhr E Alam</span></li>
-      <li><span class="ik">Role</span><span class="iv">Head of IT Lingua GM</span></li>
-      <li><span class="ik">Location</span><span class="iv">Manchester, UK</span></li>
-      <li><span class="ik">Education</span><span class="iv">MSc CS Ulster University</span></li>
-      <li><span class="ik">Freelance</span><span class="iv">Fiverr · 5+ Years Active</span></li>
-      <li><span class="ik">GitHub</span><span class="iv">@alamfakhre87</span></li>
-      <li><span class="ik">LinkedIn</span><span class="iv">fakhrealam87</span></li>
-    </ul>
+  <nav class="side-nav" aria-label="Sections">
+    <a href="#work">Projects</a>
+    <a href="#about">About</a>
+    <a href="#exp">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#edu">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="btns">
+    <a class="btn primary" href="mailto:alamfakhre87@gmail.com">Email me</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/fakhrealam87/" target="_blank" rel="noopener">LinkedIn · fakhrealam87</a>
+    <a class="btn ghost" href="https://github.com/alamfakhre87" target="_blank" rel="noopener">GitHub · alamfakhre87</a>
   </div>
-</div></section>
-<section id="skills"><div class="wrap">
-  <div class="sl">// 02 Capabilities</div>
-  <h2 class="st">Technical Skills</h2>
-  <div class="sg">
-    <div class="sc"><div class="scat">Backend & APIs</div><div class="stags"><span class="stag">Node.js</span><span class="stag">REST APIs</span><span class="stag">API Integration</span><span class="stag">Auth Flows</span><span class="stag">Python</span><span class="stag">PHP</span></div></div>
-    <div class="sc"><div class="scat">Frontend & Mobile</div><div class="stags"><span class="stag">React.js</span><span class="stag">Next.js</span><span class="stag">Flutter</span><span class="stag">TypeScript</span><span class="stag">HTML5</span><span class="stag">CSS3</span></div></div>
-    <div class="sc"><div class="scat">DevOps & CI/CD</div><div class="stags"><span class="stag">Docker</span><span class="stag">GitHub Actions</span><span class="stag">Jenkins</span><span class="stag">Git</span><span class="stag">Linux</span><span class="stag">Nginx</span></div></div>
-    <div class="sc"><div class="scat">Data & Analytics</div><div class="stags"><span class="stag">Firebase Analytics</span><span class="stag">Google Ads</span><span class="stag">Ad Monetization</span><span class="stag">SQL</span><span class="stag">CRM Tools</span><span class="stag">Funnel Analysis</span></div></div>
-    <div class="sc"><div class="scat">QA & Testing</div><div class="stags"><span class="stag">Postman</span><span class="stag">Chrome DevTools</span><span class="stag">Android Testing</span><span class="stag">iOS Testing</span><span class="stag">Firebase DebugView</span><span class="stag">Regression</span></div></div>
-    <div class="sc"><div class="scat">Tools & Leadership</div><div class="stags"><span class="stag">Jira</span><span class="stag">Google Workspace</span><span class="stag">Figma</span><span class="stag">Agile/Scrum</span><span class="stag">Project Management</span><span class="stag">Pen Testing</span></div></div>
+  <div>
+    <div class="label">Core skills</div>
+    <div class="tags"><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">React</span><span class="tag">Flutter</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Firebase</span><span class="tag">SQL</span><span class="tag">AI agents</span></div>
   </div>
-</div></section>
-<section id="exp"><div class="wrap">
-  <div class="sl">// 03 Work History</div>
-  <h2 class="st">Experience</h2>
-  <div class="ei">
-    <div class="ep">Feb 2026 Present<br><br>Manchester, UK<br>Hybrid</div>
-    <div>
-      <div class="er">Head of IT · AI, Automation & Dev</div>
-      <div class="ec">Lingua GM · Full-time</div>
-      <div class="ed">Owning delivery across web platform (admin + website) and mobile apps (Android/iOS). Working hands-on as a software engineer while leading QA, release readiness, and automation. Building and maintaining APIs, integrating third-party services, managing CI/CD pipelines, and troubleshooting across test and production environments.</div>
-      <div class="etags"><span class="etag">Backend Engineering</span><span class="etag">CI/CD</span><span class="etag">QA & Release</span><span class="etag">Mobile Testing</span><span class="etag">Firebase</span><span class="etag">Docker</span><span class="etag">GitHub Actions</span></div>
+  <div class="where">Manchester, UK<br>MSc Computer Science, Ulster University</div>
+</aside>
+
+<main>
+  <section class="hero">
+    <h1>Head of IT and full-stack engineer who ships AI automation.</h1>
+    <p class="lead">I lead IT at Lingua GM in Manchester: backend APIs, CI/CD, iOS and Android releases, and AI tools that take real work off the team.</p>
+    <div class="stats">
+      <div class="stat"><b>5+</b><span>years building</span></div>
+      <div class="stat"><b>4</b><span>roles: IT, data, BA</span></div>
+      <div class="stat"><b>MSc</b><span>Computer Science</span></div>
+      <div class="stat"><b>iOS + Android</b><span>release owner</span></div>
     </div>
-  </div>
-  <div class="ei">
-    <div class="ep">May 2025 Dec 2025<br><br>Islamabad, PK<br>On-site</div>
-    <div>
-      <div class="er">Business Analyst</div>
-      <div class="ec">Zong CMPak Ltd · Full-time</div>
-      <div class="ed">Analyzed customer data for actionable business insights. Collaborated cross-functionally to optimize processes and enhance customer engagement. Used CRM and data visualization tools for strategic decision-making. Assisted in API integration and automation for data processing.</div>
-      <div class="etags"><span class="etag">Data Analysis</span><span class="etag">CRM</span><span class="etag">API Integration</span><span class="etag">Process Optimization</span></div>
-    </div>
-  </div>
-  <div class="ei">
-    <div class="ep">Aug 2024 Jun 2025<br><br>Rawalpindi, PK<br>On-site</div>
-    <div>
-      <div class="er">Data Analyst</div>
-      <div class="ec">Maida.Co · Full-time</div>
-      <div class="ed">Specialized in ad monetization, API integration, and Firebase analytics. Optimized ad revenue through data-driven insights, analyzed performance metrics, and managed Firebase event and funnel analysis to track user behavior and improve conversion rates.</div>
-      <div class="etags"><span class="etag">Ad Monetization</span><span class="etag">Firebase Analytics</span><span class="etag">Google Ads</span><span class="etag">Funnel Analysis</span><span class="etag">API Integration</span></div>
-    </div>
-  </div>
-  <div class="ei">
-    <div class="ep">Dec 2020 Present<br><br>Pakistan / Remote</div>
-    <div>
-      <div class="er">Freelance Engineer</div>
-      <div class="ec">Fiverr · 5+ Years</div>
-      <div class="ed">Active freelance practice spanning web development, data analysis, digital marketing, and technical consulting. Serving diverse international clients across multiple domains over 5+ years.</div>
-      <div class="etags"><span class="etag">Web Development</span><span class="etag">Digital Marketing</span><span class="etag">Consulting</span><span class="etag">Data Analysis</span></div>
-    </div>
-  </div>
-  <div class="ei">
-    <div class="ep">Jul 2022 Sep 2023<br><br>Islamabad, PK</div>
-    <div>
-      <div class="er">Intern Admissions Office</div>
-      <div class="ec">Iqra University · Internship</div>
-      <div class="ed">Managed student records and guided students through admissions processes. Developed strong communication and project management skills supporting university operations.</div>
-      <div class="etags"><span class="etag">Project Management</span><span class="etag">Communication</span><span class="etag">Records Management</span></div>
-    </div>
-  </div>
-</div></section>
-<section id="edu"><div class="wrap">
-  <div class="sl">// 04 Academic</div>
-  <h2 class="st">Education</h2>
-  <div class="edug">
-    <div class="educ">
-      <div class="edd">MSc Computer Science & Technology</div>
-      <div class="euni">Ulster University · UK</div>
-      <div class="edp">Feb 2025 Present</div>
-      <div class="edn">Advancing expertise in software engineering and algorithms while applying academic learning directly in a live professional engineering role at Lingua GM.</div>
-    </div>
-    <div class="educ">
-      <div class="edd">BSc Computer Science</div>
-      <div class="euni">Iqra University · Islamabad</div>
-      <div class="edp">Sep 2020 Jul 2024 · CGPA 3.23</div>
-      <div class="edn">Led 500+ students as Youth Empowerment Club leader. Liaison Head for NGO HHRD. Strong CS fundamentals with active involvement in student affairs and community work.</div>
-    </div>
-  </div>
-</div></section>
-<section id="proj"><div class="wrap">
-  <div class="sl">// 05 Work</div>
-  <h2 class="st">Projects</h2>
-  <div class="pg">
-    <div class="pc feat">
-      <div>
-        <div class="pn">// P-01 <span class="pnew">NEW · 2026</span></div>
-        <div class="pt">A.L.A.M: AI Personal Assistant</div>
-        <div class="pd">A Jarvis-style assistant that runs my work from my phone. A React PWA talks to a small Python agent on my laptop, with Claude as the brain that actually carries out tasks.
-          <ul>
-            <li>Live alerts when on-demand interpreting calls start, end or are waiting</li>
-            <li>Plain English or Urdu chat: "show me tomorrow's bookings" pulls them from the portal</li>
-            <li>Reads and replies across 4 Outlook inboxes, with signatures added automatically</li>
-            <li>Remote laptop screen with pinch zoom, tap and type</li>
-            <li>Voice owl with offline text-to-speech (Kokoro)</li>
-            <li>Human-in-the-loop: nothing is sent or changed without my "yes"</li>
-          </ul>
-        </div>
-        <div class="ps"><span class="ptech">React</span><span class="ptech">PWA</span><span class="ptech">Supabase Realtime</span><span class="ptech">Python</span><span class="ptech">Claude AI</span><span class="ptech">Chrome Extension</span><span class="ptech">Web Push</span><span class="ptech">Vercel</span></div>
+  </section>
+
+  <section id="work">
+    <div class="kicker">Featured project</div>
+    <div class="feat">
+      <div class="feat-txt">
+        <h2>A.L.A.M: AI personal assistant</h2>
+        <p>A phone app plus laptop agent that runs my working day. A React PWA talks to a small Python agent on my laptop, with Claude as the brain that carries out tasks.</p>
+        <ul>
+          <li>Live alerts when on-demand interpreting calls start, end or are waiting</li>
+          <li>Ask in English or Urdu: "show me tomorrow's bookings"</li>
+          <li>Reads and replies across 4 Outlook inboxes, signature added automatically</li>
+          <li>Remote laptop screen with pinch zoom, tap and type</li>
+          <li>Voice owl with offline text-to-speech</li>
+          <li>Human in the loop: nothing is sent without my "yes"</li>
+        </ul>
+        <div class="tags"><span class="chip">React PWA</span><span class="chip">Supabase Realtime</span><span class="chip">Python</span><span class="chip">Claude AI</span><span class="chip">Chrome Extension</span><span class="chip">Web Push</span></div>
       </div>
-      <div class="pimgs">
+      <div class="shots">
         <img src="img/alam-assistant.jpg" alt="A.L.A.M home screen with the voice owl and live feed (demo data)" loading="lazy">
         <img src="img/alam-lingua.jpg" alt="Live on-demand bookings screen (demo data)" loading="lazy">
       </div>
     </div>
-    <div class="pc">
-      <div class="pn">// P-02</div>
-      <div class="pt">Smart Bin System IoT & App</div>
-      <div class="pd">Full IoT solution with physical hardware and mobile app. Sensors automatically detect waste type (metal, organic, wet) and sort accordingly. App shows real-time bin fill levels and bin locations on a live map reducing manual monitoring entirely.</div>
-      <div class="ps"><span class="ptech">IoT / Hardware</span><span class="ptech">Sensors</span><span class="ptech">Flutter</span><span class="ptech">Firebase</span><span class="ptech">Google Maps API</span><span class="ptech">Arduino</span></div>
+    <div class="video" id="video">
+      <video src="media/alam-demo.mp4" poster="img/alam-assistant.jpg" controls playsinline preload="none"></video>
+      <div><h3>Watch the 1-minute demo</h3><p>Voice owl, live bookings, email, remote laptop screen. Sound on to hear the owl. Demo data only, no real clients shown.</p></div>
     </div>
-    <div class="pc">
-      <div class="pn">// P-03</div>
-      <div class="pt">Lingua GM Web Platform</div>
-      <div class="pd">End-to-end ownership of admin dashboard and public website APIs, third-party integrations, CI/CD deployments, and release stability across all environments.</div>
-      <div class="ps"><span class="ptech">Node.js</span><span class="ptech">React</span><span class="ptech">Docker</span><span class="ptech">GitHub Actions</span></div>
+    <div class="grid3">
+      <div class="card"><h3>Lingua GM web platform</h3><p>End-to-end ownership of admin dashboard and website APIs, third-party integrations, CI/CD and release stability.</p><div class="tags"><span class="chip">Node.js</span><span class="chip">React</span><span class="chip">Docker</span></div></div>
+      <div class="card"><h3>Smart Bin IoT and app</h3><p>Sensors detect waste type and sort it; a Flutter app shows bin fill levels and locations on a live map.</p><div class="tags"><span class="chip">Arduino</span><span class="chip">Flutter</span><span class="chip">Firebase</span></div></div>
+      <div class="card"><h3>Mobile QA and release system</h3><p>Testing framework for Android and iOS: booking flows, invoices, UDID provisioning, Firebase events, regression.</p><div class="tags"><span class="chip">Postman</span><span class="chip">Firebase</span><span class="chip">iOS</span></div></div>
+      <div class="card"><h3>Ad analytics pipeline</h3><p>At Maida.Co: ad performance, Firebase funnels and conversion metrics driving revenue decisions.</p><div class="tags"><span class="chip">Python</span><span class="chip">Google Ads</span></div></div>
     </div>
-    <div class="pc">
-      <div class="pn">// P-04</div>
-      <div class="pt">Mobile App QA & Release System</div>
-      <div class="pd">Structured testing framework for Android/iOS apps booking flows, invoice validation, UDID provisioning, Firebase DebugView event tracking and regression testing.</div>
-      <div class="ps"><span class="ptech">Firebase</span><span class="ptech">Postman</span><span class="ptech">Android</span><span class="ptech">iOS</span></div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="kicker">About</div>
+    <p>Software engineer and IT leader, currently Head of IT at Lingua GM, Manchester. My work spans the full delivery lifecycle: backend engineering, API development, CI/CD pipelines, QA, mobile testing (Android/iOS), Firebase analytics and release management.</p>
+    <p>Before that: data analysis at Maida.Co (ad monetization, Firebase funnels), business analysis at Zong CMPak, and 5+ years of freelancing on Fiverr. I bring technical depth and business understanding to every team.</p>
+    <p>Currently studying for an MSc in Computer Science at Ulster University and applying it directly in a live engineering role. One goal: systems that stay stable after every release.</p>
+  </section>
+
+  <section id="exp">
+    <div class="kicker">Experience</div>
+    <div class="row"><div class="when">Feb 2026 – now</div><div><h3>Head of IT · AI, Automation &amp; Dev</h3><div class="org">Lingua GM · Manchester, UK · Hybrid</div><p>Own delivery across the web platform (admin + website) and mobile apps. Hands-on engineering while leading QA, release readiness and automation: APIs, third-party integrations, CI/CD and production troubleshooting.</p><div class="tags"><span class="chip">Backend</span><span class="chip">CI/CD</span><span class="chip">QA &amp; Release</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span></div></div></div>
+    <div class="row"><div class="when">May – Dec 2025</div><div><h3>Business Analyst</h3><div class="org">Zong CMPak Ltd · Islamabad</div><p>Customer data analysis for business insights, process optimization, CRM and data visualization, and API automation for data processing.</p></div></div>
+    <div class="row"><div class="when">Aug 2024 – Jun 2025</div><div><h3>Data Analyst</h3><div class="org">Maida.Co · Rawalpindi</div><p>Ad monetization, API integration and Firebase analytics: event and funnel analysis that improved conversion and ad revenue.</p></div></div>
+    <div class="row"><div class="when">Dec 2020 – now</div><div><h3>Freelance Engineer</h3><div class="org">Fiverr · Remote</div><p>Web development, data analysis, digital marketing and technical consulting for international clients.</p></div></div>
+    <div class="row"><div class="when">Jul 2022 – Sep 2023</div><div><h3>Intern, Admissions Office</h3><div class="org">Iqra University · Islamabad</div><p>Student records and admissions support; communication and project management.</p></div></div>
+  </section>
+
+  <section id="skills">
+    <div class="kicker">Skills</div>
+    <div class="skills">
+      <div class="card"><h3>Backend &amp; APIs</h3><div class="tags"><span class="tag">Node.js</span><span class="tag">REST APIs</span><span class="tag">Auth flows</span><span class="tag">Python</span><span class="tag">PHP</span></div></div>
+      <div class="card"><h3>Frontend &amp; Mobile</h3><div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Flutter</span><span class="tag">TypeScript</span><span class="tag">PWA</span></div></div>
+      <div class="card"><h3>DevOps &amp; CI/CD</h3><div class="tags"><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Jenkins</span><span class="tag">Linux</span><span class="tag">Nginx</span></div></div>
+      <div class="card"><h3>AI &amp; Automation</h3><div class="tags"><span class="tag">Claude AI</span><span class="tag">AI agents</span><span class="tag">Supabase</span><span class="tag">Chrome extensions</span></div></div>
+      <div class="card"><h3>Data &amp; Analytics</h3><div class="tags"><span class="tag">Firebase Analytics</span><span class="tag">SQL</span><span class="tag">Google Ads</span><span class="tag">Funnels</span></div></div>
+      <div class="card"><h3>QA &amp; Leadership</h3><div class="tags"><span class="tag">Postman</span><span class="tag">Regression</span><span class="tag">Jira</span><span class="tag">Agile/Scrum</span><span class="tag">Figma</span></div></div>
     </div>
-    <div class="pc">
-      <div class="pn">// P-05</div>
-      <div class="pt">Ad Monetization Analytics Pipeline</div>
-      <div class="pd">Data pipeline at Maida.Co tracking ad performance, Firebase funnel events, and conversion metrics to drive revenue optimization and strategic decisions.</div>
-      <div class="ps"><span class="ptech">Firebase</span><span class="ptech">Google Ads</span><span class="ptech">Python</span><span class="ptech">API Integration</span></div>
+  </section>
+
+  <section id="edu">
+    <div class="kicker">Education</div>
+    <div class="row"><div class="when">Feb 2025 – now</div><div><h3>MSc Computer Science &amp; Technology</h3><div class="org">Ulster University · UK</div><p>Software engineering and algorithms, applied directly in a live engineering role.</p></div></div>
+    <div class="row"><div class="when">Sep 2020 – Jul 2024</div><div><h3>BSc Computer Science</h3><div class="org">Iqra University · Islamabad · CGPA 3.23</div><p>Led 500+ students as Youth Empowerment Club leader; Liaison Head for NGO HHRD.</p></div></div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div><h2>Let's build something.</h2><p>Open to roles and collaboration in Manchester or remote.</p></div>
+      <a class="btn primary" href="mailto:alamfakhre87@gmail.com">alamfakhre87@gmail.com</a>
     </div>
-  </div>
-</div></section>
-<section id="contact"><div class="wrap">
-  <div class="sl">// 06 Connect</div>
-  <h2 class="st">Get In Touch</h2>
-  <div class="cg">
-    <div>
-      <p class="ct">Whether it's a technical challenge, a collaboration opportunity, or just talking about systems and code I'm always open to connecting with people who build things.</p>
-      <div class="cls">
-        <a class="cl" href="https://github.com/alamfakhre87" target="_blank"><span class="ci">◈</span> github.com/alamfakhre87</a>
-        <a class="cl" href="https://www.linkedin.com/in/fakhrealam87/" target="_blank"><span class="ci">◈</span> linkedin.com/in/fakhrealam87</a>
-        <a class="cl" href="mailto:alamfakhre87@gmail.com"><span class="ci">◈</span> alamfakhre87@gmail.com</a>
-      </div>
-    </div>
-    <div class="term">
-      <div class="tbar"><div class="tdot tr"></div><div class="tdot ty"></div><div class="tdot tg"></div></div>
-      <div class="tl"><span class="pr">~$ </span><span class="cm">whoami</span></div>
-      <div class="tl"><span class="ou">fakhr-e-alam</span></div>
-      <div class="tl"><span class="pr">~$ </span><span class="cm">cat status.json</span></div>
-      <div class="tl"><span class="ou">{</span></div>
-      <div class="tl"><span class="ou">&nbsp;&nbsp;"role": "Head of IT @ Lingua GM",</span></div>
-      <div class="tl"><span class="ou">&nbsp;&nbsp;"city": "Manchester, UK",</span></div>
-      <div class="tl"><span class="ou">&nbsp;&nbsp;"study": "MSc CS @ Ulster Uni",</span></div>
-      <div class="tl"><span class="ou">&nbsp;&nbsp;"freelance": "Active · 5+ yrs",</span></div>
-      <div class="tl"><span class="ou" style="color:#39ff14">&nbsp;&nbsp;"open_to": "collaboration"</span></div>
-      <div class="tl"><span class="ou">}</span></div>
-      <div class="tl"><span class="pr">~$ </span><span style="color:#39ff14">█</span></div>
-    </div>
-  </div>
-</div></section>
-<footer>© 2026 Fakhr E Alam &nbsp;·&nbsp; Manchester, UK &nbsp;·&nbsp; @alamfakhre87</footer>
-<script>
-const p=['Head of IT @ Lingua GM, Manchester...','Building backend APIs & CI/CD pipelines...','MSc Computer Science @ Ulster University...','Full-Stack Engineer · 5yr Freelancer on Fiverr...','Shipping reliable systems, every release...'];
-let pi=0,ci=0,del=false;
-const el=document.getElementById('typ');
-function t(){const w=p[pi];if(!del){el.textContent=w.slice(0,ci+1);ci++;if(ci===w.length){del=true;setTimeout(t,2000);return;}}else{el.textContent=w.slice(0,ci-1);ci--;if(ci===0){del=false;pi=(pi+1)%p.length;}}setTimeout(t,del?40:80);}
-t();
-</script>
+  </section>
+  <footer>© 2026 Fakhr E Alam</footer>
+</main>
+</div>
 </body>
 </html>

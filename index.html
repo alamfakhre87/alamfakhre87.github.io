@@ -224,6 +224,12 @@ footer{color:var(--mute);font-size:13px;padding-top:8px}
     </div>
   </section>
   <footer>© 2026 Fakhr E Alam</footer>
+<div id="nudge" hidden role="dialog" aria-labelledby="nudge-h">
+  <button id="nudge-x" type="button" aria-label="Close">×</button>
+  <div id="nudge-h"></div><p id="nudge-p"></p>
+  <div class="nudge-btns"><a class="btn primary" href="mailto:alamfakhre87@gmail.com?subject=Hi%20Fakhr%20-%20saw%20your%20portfolio">Email Fakhr</a><a class="btn ghost" href="media/Fakhr-E-Alam-CV.pdf" target="_blank" rel="noopener">Get CV</a></div>
+  <button id="nudge-later" type="button">Maybe later</button>
+</div>
 <button id="bot" type="button" aria-label="Say hi to Bit, the site robot">
   <span id="bot-say" aria-live="polite"></span>
   <svg viewBox="0 0 120 130" width="96" height="104" aria-hidden="true">
@@ -242,6 +248,15 @@ footer{color:var(--mute);font-size:13px;padding-top:8px}
   </svg>
 </button>
 <style>
+#nudge{position:fixed;right:22px;bottom:132px;z-index:60;width:300px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 20px 50px rgba(15,23,42,.22);opacity:0;transform:translateY(10px) scale(.97);transition:all .25s}
+#nudge.on{opacity:1;transform:none}
+#nudge-h{font:700 18px/1.3 'Space Grotesk',sans-serif;margin:0 24px 6px 0}
+#nudge p{margin:0 0 14px;color:var(--body);font-size:15px}
+.nudge-btns{display:flex;gap:8px}.nudge-btns .btn{flex:1;text-align:center;padding:11px 10px}
+#nudge-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border:0;background:none;font-size:22px;color:var(--mute);cursor:pointer;border-radius:8px}
+#nudge-x:hover{background:var(--soft)}
+#nudge-later{display:block;margin:10px auto 0;border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;text-decoration:underline}
+@media(max-width:1000px){#nudge{right:16px;bottom:104px}}
 #bot{position:fixed;right:22px;bottom:18px;z-index:50;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bot svg{display:block;filter:drop-shadow(0 8px 14px rgba(15,23,42,.18));transition:transform .2s}
 #bot:hover svg{transform:translateY(-3px)}
@@ -259,7 +274,15 @@ footer{color:var(--mute);font-size:13px;padding-top:8px}
 (function(){
   var bot=document.getElementById('bot'), say=document.getElementById('bot-say'), eyes=document.getElementById('bot-eyes'),
       happy=document.getElementById('bot-happy'), led=document.getElementById('bot-led'), pupils=bot.querySelectorAll('.pupil');
-  var lines=["Hi! I'm Bit 👋","Psst… he's open to new roles","Try the A.L.A.M demo above ↑","Beep boop. Hire him? 🤖","That tickles!","CV's in the sidebar 📄"], n=0, t;
+  var pool=["Hi! I'm Bit 👋","Psst… he's open to new roles","Try the A.L.A.M demo above ↑","Beep boop. Hire him? 🤖","That tickles!","CV's in the sidebar 📄",
+    "I run on coffee and clean code ☕","He fixes bugs before they're bugs 🐛","Fun fact: his AI reads 4 inboxes 📬","I'd hire him. I'm biased though 🤫",
+    "Ask him about Ghar Safai 🧹","Ping! Did you scroll to the projects?","Zero bugs found today. So far 👀","He ships on Fridays. Brave, right? 🚀",
+    "Manchester-made, remote-ready 🌍","I've been tapped a lot today…","My eyes follow you. Totally normal 👀","Recruiters love me. Probably 💙",
+    "One email could change a career ✉️","He talks to APIs so you don't have to","Error 404: reasons not to hire him","Beep. Boop. Beep. That means 'hi'",
+    "Tap faster, I can take it 💪","He tested me. 100% pass rate ✅","CI/CD? He speaks it fluently","Bit by name, byte-sized by nature",
+    "The owl in his app is my cousin 🦉","Still here? Let's be friends 🤝","I'm powered by curiosity ⚡","Go on, say hi to him 👉 Email me"];
+  var deck=[], taps=0, t;
+  function next(){ if(!deck.length){ deck=pool.slice(); for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=deck[i];deck[i]=deck[j];deck[j]=x;} } return deck.pop(); }
   function look(x,y){
     pupils.forEach(function(p){
       var r=p.ownerSVGElement.getBoundingClientRect(), cx=r.left+r.width*(+p.getAttribute('cx')/120), cy=r.top+r.height*(+p.getAttribute('cy')/130);
@@ -272,11 +295,30 @@ footer{color:var(--mute);font-size:13px;padding-top:8px}
   function blink(){eyes.classList.add('blink');setTimeout(function(){eyes.classList.remove('blink')},140);setTimeout(blink,2500+Math.random()*3500)}
   setTimeout(blink,2000);
   bot.addEventListener('click',function(){
-    say.textContent=lines[n++%lines.length]; say.classList.add('on');
+    taps++; say.textContent=taps===8?"Okay, you clearly like me. Email him? 😄":next(); say.classList.add('on'); if(taps===8) setTimeout(function(){nudge('tap')},900);
     bot.classList.remove('jump'); void bot.offsetWidth; bot.classList.add('jump');
     eyes.style.opacity=0; happy.style.opacity=1; led.setAttribute('fill','#f59e0b');
     clearTimeout(t); t=setTimeout(function(){say.classList.remove('on');eyes.style.opacity=1;happy.style.opacity=0;led.setAttribute('fill','#10b981')},2600);
   });
+
+  /* contact nudge: once per visit, never after someone has already reached out */
+  var card=document.getElementById('nudge'), ss=window.sessionStorage, done=function(){try{return ss.getItem('fa-nudge')}catch(e){return 1}};
+  function mark(){try{ss.setItem('fa-nudge','1')}catch(e){}}
+  var copy={time:["Enjoying the tour? 👋","Fakhr is open to new roles. One quick email is all it takes."],
+            leave:["Wait, don't go yet! 🥺","Before you leave: drop Fakhr a line or grab his CV. It takes 10 seconds."],
+            tap:["You and Bit are friends now 🤝","Friends of Bit say hi to Fakhr. Just saying."]};
+  window.nudge=function(kind){ if(done()) return; mark(); var c=copy[kind]||copy.time;
+    document.getElementById('nudge-h').textContent=c[0]; document.getElementById('nudge-p').textContent=c[1];
+    card.hidden=false; requestAnimationFrame(function(){card.classList.add('on')});
+    bot.classList.remove('jump'); void bot.offsetWidth; bot.classList.add('jump'); };
+  function close(){card.classList.remove('on'); setTimeout(function(){card.hidden=true},250)}
+  document.getElementById('nudge-x').addEventListener('click',close);
+  document.getElementById('nudge-later').addEventListener('click',close);
+  document.querySelectorAll('a[href^="mailto:"],a[href*="CV.pdf"],a[href*="linkedin.com"]').forEach(function(a){a.addEventListener('click',mark)});
+  setTimeout(function(){nudge('time')},30000);
+  document.addEventListener('mouseout',function(e){ if(!e.relatedTarget && e.clientY<=0) nudge('leave'); });
+  var t0=Date.now(); addEventListener('scroll',function(){ var h=document.documentElement; if(Date.now()-t0>15000 && h.scrollTop+innerHeight>h.scrollHeight-80) nudge('leave'); },{passive:true});
+  var title=document.title; document.addEventListener('visibilitychange',function(){ document.title=document.hidden?'👀 Come back! Bit misses you':title; });
   setTimeout(function(){if(!say.classList.contains('on')){say.textContent="Hi! Tap me 👋";say.classList.add('on');setTimeout(function(){say.classList.remove('on')},3000)}},2500);
 })();
 </script>
